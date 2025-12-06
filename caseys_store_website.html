@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casey's General Store #1845 | Broken Bow, Nebraska</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ED1C24 0%, #C8102E 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .store-number {
+            background: white;
+            color: #ED1C24;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .tagline {
+            width: 100%;
+            text-align: center;
+            font-size: 1.3rem;
+            margin-top: 1rem;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        nav {
+            background: #1a1a1a;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 1.05rem;
+        }
+
+        nav a:hover {
+            color: #ED1C24;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500"><rect fill="%23ED1C24" width="1200" height="500"/><circle fill="%23C8102E" cx="600" cy="250" r="200" opacity="0.3"/><circle fill="%23fff" cx="400" cy="150" r="100" opacity="0.1"/><circle fill="%23fff" cx="800" cy="350" r="150" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ED1C24;
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(237, 28, 36, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(237, 28, 36, 0.6);
+            background: #C8102E;
+        }
+
+        .cta-button.secondary {
+            background: white;
+            color: #ED1C24;
+        }
+
+        .cta-button.secondary:hover {
+            background: #f0f0f0;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            color: #ED1C24;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: #ED1C24;
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 4px solid #ED1C24;
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(237, 28, 36, 0.2);
+        }
+
+        .icon {
+            font-size: 3rem;
+            color: #ED1C24;
+            margin-bottom: 1rem;
+        }
+
+        .hours-table {
+            width: 100%;
+            max-width: 700px;
+            margin: 2rem auto 0;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .hours-table th, .hours-table td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .hours-table th {
+            background: #ED1C24;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .hours-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .hours-table tr:hover {
+            background: #fff5f5;
+        }
+
+        .products-section {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: #ED1C24;
+            box-shadow: 0 12px 30px rgba(237, 28, 36, 0.2);
+        }
+
+        .product-card .icon {
+            font-size: 3.5rem;
+        }
+
+        .product-card h4 {
+            font-size: 1.3rem;
+            margin: 1rem 0;
+            color: #ED1C24;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(237, 28, 36, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.2rem;
+            color: #ED1C24;
+            min-width: 40px;
+        }
+
+        .rewards-section {
+            background: linear-gradient(135deg, #ED1C24 0%, #C8102E 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .rewards-section h2 {
+            color: white;
+        }
+
+        .rewards-section h2::after {
+            background: white;
+        }
+
+        .rewards-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .reward-benefit {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .reward-benefit:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        .reward-benefit .icon {
+            color: white;
+            font-size: 3.5rem;
+        }
+
+        .stats-section {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+        }
+
+        .stats-section h2 {
+            color: white;
+        }
+
+        .stats-section h2::after {
+            background: #ED1C24;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #ED1C24;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+
+        .map-container {
+            margin-top: 2rem;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            height: 450px;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #ED1C24;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #ED1C24;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #ED1C24;
+        }
+
+        .copyright {
+            border-top: 1px solid #ED1C24;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+            color: #ccc;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ED1C24;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            margin: 0.5rem;
+            box-shadow: 0 2px 8px rgba(237, 28, 36, 0.3);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ED1C24 0%, #C8102E 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(237, 28, 36, 0.3);
+        }
+
+        .highlight-box h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">CASEY'S</div>
+                <div class="store-number">Store #1845</div>
+                <div class="tagline">Here For Good - Serving Broken Bow Since 1959</div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#location">Location</a></li>
+                <li><a href="#hours">Hours</a></li>
+                <li><a href="#food">Food & Pizza</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#rewards">Rewards</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Welcome to Casey's General Store</h1>
+            <p>Your Neighborhood Convenience Store, Gas Station & Pizza Place</p>
+            <div class="hero-buttons">
+                <a href="#food" class="cta-button">Order Pizza Now</a>
+                <a href="#rewards" class="cta-button secondary">Join Rewards</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Casey's</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="icon">🏪</div>
+                    <h3>Our Heritage</h3>
+                    <p>Founded in 1959 by Don Lamberti in Des Moines, Iowa, Casey's has grown to become the 3rd largest convenience store chain in the United States and the 5th largest pizza chain. Named after Kurvin C. Fish ("K.C." or "Casey's"), we've been serving communities for over 60 years.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">🎯</div>
+                    <h3>Our Mission</h3>
+                    <p>"To make life better for communities and guests every day" - This is our promise. We're rooted in a sense of belonging to the communities we serve, acting as your neighborhood hub for convenience, food, and fuel.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">🌟</div>
+                    <h3>Our Reach</h3>
+                    <p>With over 2,500 stores across 16+ states, we're the largest wholly American-owned convenience store chain. We're publicly traded on NASDAQ (CASY) and proud to be a Fortune 500 company.</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>Why Choose Casey's?</h3>
+                <p style="font-size: 1.1rem; line-height: 1.8;">Made-from-scratch pizza • Fresh donuts daily • Clean stores & restrooms • Friendly service • Competitive fuel prices • Extended hours • Quality products • Community focused</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="location">
+        <div class="container">
+            <h2>Location & Contact</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="icon">📍</div>
+                    <h3>Our Address</h3>
+                    <p><strong>125 S E St (SE St)</strong><br>
+                    Broken Bow, NE 68822<br>
+                    Custer County, Nebraska</p>
+                    <p style="margin-top: 1rem; font-size: 0.95rem; color: #666;">Conveniently located in the heart of Broken Bow</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">📞</div>
+                    <h3>Phone Numbers</h3>
+                    <p><strong>Main: (308) 872-8318</strong><br>
+                    Alt: (308) 872-9308<br>
+                    Alt: (308) 251-4833</p>
+                    <p style="margin-top: 1rem;">Call for orders, questions, or catering!</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">⭐</div>
+                    <h3>Customer Rating</h3>
+                    <p><strong>4.3 out of 5 stars</strong></p>
+                    <p style="margin-top: 1rem;">Rated on GasBuddy<br>Thank you for your continued support!</p>
+                </div>
+            </div>
+            <div class="map-container">
+                <p style="color: #666; font-size: 1.3rem;">📍 125 S E St, Broken Bow, NE 68822</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="hours">
+        <div class="container">
+            <h2>Store Hours</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.2rem;">Open 7 Days a Week for Your Convenience</p>
+            <table class="hours-table">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Hours</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Monday</strong></td>
+                        <td>5:00 AM - 11:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tuesday</strong></td>
+                        <td>5:00 AM - 11:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Wednesday</strong></td>
+                        <td>5:00 AM - 11:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Thursday</strong></td>
+                        <td>5:00 AM - 11:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Friday</strong></td>
+                        <td>5:00 AM - 11:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Saturday</strong></td>
+                        <td>5:00 AM - 11:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sunday</strong></td>
+                        <td>5:00 AM - 11:00 PM</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="text-align: center; margin-top: 2rem; color: #666; font-style: italic;">Hours may vary on holidays</p>
+        </div>
+    </section>
+
+    <section id="food" class="products-section">
+        <div class="container">
+            <h2>Famous Made-From-Scratch Food</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.2rem;">Casey's is the 5th Largest Pizza Chain in America!</p>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="icon">🍕</div>
+                    <h4>Pizza</h4>
+                    <p>Made-from-scratch daily<br>• Breakfast Pizza<br>• Taco Pizza<br>• Custom Pizzas<br>• Whole or By the Slice</p>
+                </div>
+                <div class="product-card">
+                    <div class="icon">🍩</div>
+                    <h4>Donuts</h4>
+                    <p>Homemade fresh daily since 1980<br>• Classic Glazed<br>• Filled Varieties<br>• Specialty Donuts<br>• Cookies & Brownies</p>
+                </div>
+                <div class="product-card">
+                    <div class="icon">🥐</div>
+                    <h4>Breakfast</h4>
+                    <p>Start your day right<br>• Breakfast Croissants<br>• Breakfast Biscuits<br>• Breakfast Burritos<br>• Hash Browns</p>
+                </div>
+                <div class="product-card">
+                    <div class="icon">🥪</div>
+                    <h4>Sandwiches</h4>
+                    <p>Made-to-order fresh<br>• Subs<br>• Brisket Sandwiches<br>• Burgers<br>• Wraps</p>
+                </div>
+                <div class="product-card">
+                    <div class="icon">🍗</div>
+                    <h4>Chicken</h4>
+                    <p>Hot & Ready<br>• Chicken Tenders<br>• Bone-In Wings<br>• Boneless Wings<br>• Chicken Meals</p>
+                </div>
+                <div class="product-card">
+                    <div class="icon">🍞</div>
+                    <h4>Sides & More</h4>
+                    <p>Complete your meal<br>• Cheesy Breadsticks<br>• Appetizers<br>• Ice Cream<br>• Desserts</p>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 3rem;">
+                <h3>Order Your Way</h3>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem;">
+                    <span class="badge">📱 Mobile App</span>
+                    <span class="badge">💻 Online at Caseys.com</span>
+                    <span class="badge">📞 Phone Order</span>
+                    <span class="badge">🏪 In-Store</span>
+                    <span class="badge">🚗 Curbside Pickup</span>
+                    <span class="badge">🚚 Delivery</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <div class="container">
+            <h2>Convenience Store Products</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="icon">☕</div>
+                    <h4>Beverages</h4>
+                    <p>Coffee, Tea, Energy Drinks, Soft Drinks, Water, Sports Drinks, Juices</p>
+                </div>
+                <div class="product-card">
+                    <div class="icon">🍫</div>
+                    <h4>Snacks & Candy</h4>
+                    <p>Wide selection of chips, candy, packaged bakery items, and treats</p>
+                </div>
+                <div class="product-card">
+                    <div class="icon">🛒</div>
+                    <h4>Grocery Items</h4>
+                    <p>Essential food items, dairy products, bread, and household staples</p>
+                </div>
+                <div class="product-card">
+                    <div class="icon">💊</div>
+                    <h4>Health & Beauty</h4>
+                    <p>Personal care items, health products, beauty aids, and toiletries</p>
+                </div>
+                <div class="product-card">
+                    <div class="icon">🚗</div>
+                    <h4>Automotive</h4>
+                    <p>Motor oil, windshield fluid, car care products, and accessories</p>
+                </div>
+                <div class="product-card">
+                    <div class="icon">📱</div>
+                    <h4>Electronics</h4>
+                    <p>Phone accessories, chargers, headphones, and electronic essentials</p>
+                </div>
+                <div class="product-card">
+                    <div class="icon">🏠</div>
+                    <h4>Housewares</h4>
+                    <p>Kitchen items, cleaning supplies, paper products, and home goods</p>
+                </div>
+                <div class="product-card">
+                    <div class="icon">🍺</div>
+                    <h4>Beer, Wine & Spirits</h4>
+                    <p>Wide selection of alcoholic beverages for any occasion</p>
+                </div>
+                <div class="product-card">
+                    <div class="icon">🧊</div>
+                    <h4>Ice & Propane</h4>
+                    <p>Bags of ice and propane refills available</p>
+                </div>
+                <div class="product-card">
+                    <div class="icon">💳</div>
+                    <h4>Prepaid Cards</h4>
+                    <p>Gift cards, prepaid phone cards, and more</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2>Services & Amenities</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">⛽</div>
+                    <div>
+                        <h4>Fuel Services</h4>
+                        <p>Regular gasoline, diesel fuel, pay-at-pump convenience</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🚚</div>
+                    <div>
+                        <h4>Pizza Delivery</h4>
+                        <p>Get Casey's famous pizza delivered to your door</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🏪</div>
+                    <div>
+                        <h4>Curbside Pickup</h4>
+                        <p>Order ahead and pick up without leaving your car</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💵</div>
+                    <div>
+                        <h4>ATM Services</h4>
+                        <p>Convenient ATM available 24/7</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎰</div>
+                    <div>
+                        <h4>Lottery</h4>
+                        <p>Lotto and lottery tickets available</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🚿</div>
+                    <div>
+                        <h4>Car Wash</h4>
+                        <p>Keep your vehicle clean with our car wash services</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🚽</div>
+                    <div>
+                        <h4>Clean Restrooms</h4>
+                        <p>2 large public restrooms, always clean and well-maintained</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💨</div>
+                    <div>
+                        <h4>Air Pump</h4>
+                        <p>Free air for your tires</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔥
